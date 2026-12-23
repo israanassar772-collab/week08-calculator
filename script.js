@@ -48,7 +48,7 @@ numberButtons.forEach(button => {
     });
 });
 
-
+const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷", "%": "%" };
 function chooseOperator(op)
 {
         if (operator !== null && shouldResetDisplay === false) {
@@ -57,8 +57,7 @@ function chooseOperator(op)
      previousValue=  currentValue; 
     operator= op ;
     shouldResetDisplay= true;
-    previousDisplay.textContent= previousValue + " " + operator;
-
+previousDisplay.textContent = previousValue + " " + symbols[operator];
         operatorButtons.forEach(button => {
         button.classList.remove("active");
         if (button.dataset.operator === op) {
@@ -81,7 +80,7 @@ function calculate() {
     }
     let a = parseFloat (previousValue);
     let b = parseFloat(currentValue);
-     if (operator === "/" && b === 0) {
+  if ((operator === "/" || operator === "%") && b === 0) {
         clearCalculator();
         currentDisplay.textContent = "خطأ";
         shouldResetDisplay = true;
@@ -154,6 +153,7 @@ document.addEventListener("keydown", function(event) {
             appendNumber(event.key);
     }
     else if (event.key === "+" || event.key === "-" || event.key === "*" || event.key === "/") {
+         event.preventDefault();   
         chooseOperator(event.key);     // اختيار العملية
     }
         else if (event.key === "Enter" || event.key === "=") {
